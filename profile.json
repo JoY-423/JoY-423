@@ -1,0 +1,343 @@
+{
+  "username": "JoY-423",
+  "display_name": "可问春枫",
+  "role": "Robotics Engineering Undergraduate",
+  "headline": "Robotics & Autonomy",
+  "tagline": "From pixels to motion",
+  "affiliation": "",
+  "education": "Robotics engineering undergraduate",
+  "introduction": "I study how robots find their way. Right now I’m exploring how a camera, a map and a motion planner can work together on a small robot.",
+  "public_work": "I build RoboLab 2.0, a browser workbench for exploring robot geometry, motion and joint limits.",
+  "engineering": "I work with ROS 2, camera data and small planning experiments.",
+  "keywords": [
+    "Perception",
+    "SLAM",
+    "Motion Planning",
+    "ROS 2",
+    "Kinematics",
+    "Embedded AI",
+    "Simulation"
+  ],
+  "highlights": [
+    [
+      "ROS 2",
+      "Navigation"
+    ],
+    [
+      "Python + C++",
+      "Languages"
+    ]
+  ],
+  "domains": [
+    {
+      "title": "Perception",
+      "detail": [
+        "Camera and lidar",
+        "Object detection",
+        "Calibration"
+      ],
+      "footer": [
+        "Camera and lidar",
+        "Calibration"
+      ]
+    },
+    {
+      "title": "Localization",
+      "detail": [
+        "Visual SLAM",
+        "Frame alignment",
+        "Sensor fusion"
+      ],
+      "footer": [
+        "Visual SLAM",
+        "Sensor fusion"
+      ]
+    },
+    {
+      "title": "Planning",
+      "detail": [
+        "Collision checks",
+        "Trajectory design",
+        "Nav2 routes"
+      ],
+      "footer": [
+        "Nav2 routes",
+        "Safe trajectories"
+      ]
+    },
+    {
+      "title": "ROS 2",
+      "detail": [
+        "Node lifecycle",
+        "Topics and actions",
+        "TF transforms"
+      ],
+      "footer": [
+        "Nodes and actions",
+        "Frame transforms"
+      ]
+    },
+    {
+      "title": "Kinematics",
+      "detail": [
+        "Inverse models",
+        "Workspace limits",
+        "Simulation"
+      ],
+      "footer": [
+        "Inverse models",
+        "Joint limits"
+      ]
+    },
+    {
+      "title": "Embedded AI",
+      "detail": [
+        "On-device vision",
+        "Inference speed",
+        "Memory budgets"
+      ],
+      "footer": [
+        "Edge inference",
+        "Latency profiles"
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "title": "RoboLab 2.0",
+      "summary": "Move a six-axis arm, try a Delta or Stewart platform, and trace paths in 3D. Check inverse kinematics and joint limits right in the browser.",
+      "tags": [
+        "JavaScript",
+        "WebGL",
+        "Kinematics"
+      ],
+      "url": "https://github.com/JoY-423/robot-ik-lab",
+      "cover": "robolab.svg",
+      "cover_alt": "RoboLab 2.0 six-axis robot following a hexagonal path",
+      "caption": "RoboLab  /  AXIAL six-axis arm",
+      "link_label": "Source code ↗",
+      "demo_url": "https://joy-423.github.io/robot-ik-lab/studio.html?example=gallery"
+    },
+    {
+      "title": "封印档案馆 · Sealed Archive",
+      "summary": "Explore five shifting floors as one of ten heroes. Play offline or team up with 2–4 players on a LAN. In the latest local build, you can borrow a forbidden page.",
+      "tags": [
+        "JavaScript",
+        "Canvas",
+        "Node.js",
+        "SSE"
+      ],
+      "url": "",
+      "status": "Local playtest · The Borrowed Thirteenth Page",
+      "cover": "archive.jpg",
+      "cover_alt": "Sealed Archive key art, a gilded book above the library",
+      "caption": "Sealed Archive  /  Cover art"
+    }
+  ],
+  "stack": {
+    "Languages": [
+      [
+        "Python",
+        "3776AB",
+        "python"
+      ],
+      [
+        "C++",
+        "00599C",
+        "cplusplus"
+      ],
+      [
+        "JavaScript",
+        "795F09",
+        "javascript"
+      ]
+    ],
+    "AI & Frameworks": [
+      [
+        "ROS 2",
+        "22314E",
+        "ros"
+      ],
+      [
+        "OpenCV",
+        "4658A7",
+        "opencv"
+      ],
+      [
+        "NumPy",
+        "4D77CF",
+        "numpy"
+      ],
+      [
+        "Nav2",
+        "385460",
+        null
+      ]
+    ],
+    "Infrastructure & Tools": [
+      [
+        "Linux",
+        "805A0C",
+        "linux"
+      ],
+      [
+        "Git",
+        "B04227",
+        "git"
+      ],
+      [
+        "Docker",
+        "1971A1",
+        "docker"
+      ],
+      [
+        "RViz",
+        "4D465E",
+        null
+      ]
+    ]
+  },
+  "phases": [
+    {
+      "name": "Sense",
+      "filename": "sense.py",
+      "description": [
+        "Mark six blocked cells",
+        "on an 8 × 8 grid."
+      ],
+      "code": [
+        "import numpy as np",
+        "grid = np.zeros((8, 8), dtype=bool)",
+        "grid[:3, 3] = True",
+        "grid[3:6, 6] = True",
+        "path, goal = [(0, 0)], (7, 7)"
+      ]
+    },
+    {
+      "name": "Plan",
+      "filename": "plan.py",
+      "description": [
+        "Try right first. Move down",
+        "when the way is blocked."
+      ],
+      "code": [
+        "from sense import grid, path",
+        "for _ in range(14):",
+        "    r, c = path[-1]",
+        "    d = int(c == 7 or grid[r, c + 1])",
+        "    path.append((r + d, c + 1 - d))"
+      ]
+    },
+    {
+      "name": "Verify",
+      "filename": "verify.py",
+      "description": [
+        "Check the endpoints",
+        "and every cell on the path."
+      ],
+      "code": [
+        "from plan import grid, path",
+        "from sense import goal",
+        "assert path[0] == (0, 0) and path[-1] == goal",
+        "assert not any(grid[p] for p in path)",
+        "print(f\"Verified {len(path) - 1} steps\")"
+      ]
+    }
+  ],
+  "milestones": {
+    "headline": "RoboLab 2.0",
+    "subtitle": "Ten interactive demos for serial and parallel robots.",
+    "ticker": [
+      "Inverse kinematics",
+      "Joint limits",
+      "Trajectory checks",
+      "Delta robot",
+      "Stewart platform",
+      "3D workbench"
+    ],
+    "typing": [
+      "Robotics in the browser",
+      "From joint angles to end-effector paths"
+    ],
+    "badges": [
+      [
+        "10 interactive demos",
+        "225774"
+      ]
+    ]
+  },
+  "exploring": [
+    "Visual-inertial SLAM",
+    "Nav2",
+    "Learning-based locomotion",
+    "Edge perception"
+  ],
+  "footer_pills": [
+    "ROS 2 / NAV2",
+    "PYTHON / C++",
+    "SIMULATION / HARDWARE"
+  ],
+  "collaboration_banner": "Open to robotics collaborations",
+  "collaboration": "I’d love to work with people testing navigation or perception on real robots. If you have a tricky dataset or a path planner that works better in simulation, I’d like to hear about it.",
+  "stats": {
+    "commit_repository": "robot-ik-lab",
+    "calendar_url": "https://github.com/users/JoY-423/contributions",
+    "date": "2026-12-18",
+    "calendar_start": "2025-12-18",
+    "calendar_end": "2026-12-17",
+    "active_days": {
+      "2026-11-11": 1,
+      "2026-12-01": 3,
+      "2026-12-02": 1,
+      "2026-12-03": 2,
+      "2026-12-07": 2,
+      "2026-12-08": 3,
+      "2026-12-09": 1,
+      "2026-12-10": 3,
+      "2026-12-11": 3,
+      "2026-12-12": 1,
+      "2026-12-13": 1,
+      "2026-12-15": 3,
+      "2026-12-16": 2,
+      "2026-12-17": 1
+    },
+    "public_project_count": 5,
+    "repo_sample_size": 5,
+    "repo_languages": [
+      [
+        "JavaScript",
+        80
+      ],
+      [
+        "Python",
+        20
+      ]
+    ],
+    "commit_feed": "https://github.com/JoY-423/robot-ik-lab/commits/main",
+    "commit_url": "https://github.com/JoY-423/robot-ik-lab/commit/15775c5aa17e649d83c08e460df4850a23076900",
+    "commit_sample_size": 14,
+    "commit_language_sample_size": 12,
+    "commit_timestamps": [
+      "2026-12-17T15:15:17Z",
+      "2026-12-16T06:17:13Z",
+      "2026-12-16T05:56:38Z",
+      "2026-12-13T06:59:33Z",
+      "2026-12-10T05:18:42Z",
+      "2026-12-09T15:34:34Z",
+      "2026-12-08T14:36:52Z",
+      "2026-12-08T14:19:18Z",
+      "2026-12-08T14:02:38Z",
+      "2026-12-03T08:43:29Z",
+      "2026-12-03T06:17:13Z",
+      "2026-12-02T13:49:29Z",
+      "2026-12-01T12:05:16Z",
+      "2026-12-01T11:30:49Z"
+    ],
+    "commit_languages": [
+      [
+        "JavaScript",
+        100
+      ]
+    ]
+  }
+}

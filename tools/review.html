@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data: blob:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="color-scheme" content="dark light">
+<title>@@NAME@@ · GitHub 动态主页预览</title>
+<style>
+*{box-sizing:border-box}html{color-scheme:dark;scroll-padding-top:90px;--page:#080e17;--paper:#0d1117;--ink:#f0f6fc;--line:#313b49;--muted:#9aaabd;--link:#75baff;--control:#161e2a;--active:#1c394a;--mint:#92e5d1}
+html.light{color-scheme:light;--page:#f5f7fa;--paper:#fff;--ink:#1f2937;--line:#d1d9e0;--muted:#536375;--link:#0466c7;--control:#f4f7fc;--active:#d0f4ee;--mint:#036a59}
+body{margin:0;background:var(--page);color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+header{position:sticky;top:0;z-index:3;background:var(--paper);border-bottom:1px solid var(--line)}
+nav{max-width:1000px;margin:auto;padding:13px 16px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:650}
+.brand i{display:block;width:10px;height:10px;background:#ffaa68;border-radius:50%;box-shadow:0 0 12px #ffaa685e}
+.brand small{font:13px/1.3 Consolas,monospace;color:var(--muted)}
+.controls{display:flex;gap:8px}
+button{font:600 13px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:var(--control);cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:5px 13px}
+button:hover,button[aria-pressed=true]{background:var(--active);color:var(--mint)}
+button:focus-visible,a:focus-visible,summary:focus-visible,img:focus-visible{outline:2px solid var(--link);outline-offset:3px}
+article{margin:24px auto 40px;padding:30px 32px 20px;width:min(964px,100%);background:var(--paper);border:1px solid var(--line);border-radius:13px;overflow-wrap:anywhere}
+article.phone{width:min(390px,100%);padding:15px;font-size:14px}
+article h2{margin:30px 0 16px;padding:0 0 9px;border-bottom:1px solid var(--line);font-size:1.5em;line-height:1.32;font-weight:630}
+article h3{font-size:1.21em;line-height:1.37;font-weight:640;margin:20px 0 12px}
+article p{margin:0 0 16px}article p:last-child{margin-bottom:0}
+article a[id]{display:block;line-height:0;height:0}
+img{max-width:100%;height:auto;vertical-align:middle}
+.art,.calendar,.cover{width:100%;display:block}
+.art{cursor:zoom-in}
+.cover{display:inline-block;vertical-align:bottom}
+sub{line-height:1.4;vertical-align:baseline;color:var(--muted);font-size:.78em}
+a{color:var(--link);text-decoration:none}a:hover{text-decoration:underline}
+table{border-collapse:collapse;width:100%;table-layout:fixed;font-size:.98em}
+td{border:1px solid var(--line);padding:15px;vertical-align:top}
+td h3{margin:12px 0 8px}td p{font-size:.965em;line-height:1.56}
+td sub{display:inline-block;margin-top:5px}td em{color:var(--muted);font-size:.92em}
+p:has(.grade){display:flex;justify-content:center;flex-wrap:wrap;gap:10px}
+.tag{vertical-align:middle;display:inline-block;color:#fff;padding:0 9px;border-radius:3px;font:600 12px/22px "Segoe UI",sans-serif;margin:2px auto}
+.tag.large{text-transform:uppercase;font:650 12px/29px "Segoe UI",sans-serif;letter-spacing:.6px;padding:0 12px;border-radius:1px}
+.tag.grade{font-size:14px;line-height:26px;padding-inline:13px}
+.tag.grade:hover{filter:brightness(1.25)}
+.typed{color:var(--link);font:17px/1.5 Consolas,monospace}
+details{margin:13px 0 24px;color:var(--muted);font-size:.94em}
+summary{color:var(--link);font-weight:560;cursor:pointer}details[open] summary{margin-bottom:12px}
+ul{padding-left:23px}li{margin:.4em 0}code{font:14px/1.5 Consolas,monospace}
+pre{background:var(--control);padding:16px;border-radius:8px;overflow:auto}
+dialog{max-width:calc(100vw - 24px);max-height:calc(100vh - 18px);padding:14px;border:1px solid var(--line);background:var(--paper);border-radius:13px;color:var(--ink);margin:auto}
+dialog::backdrop{background:#000b}dialog .top{display:flex;justify-content:space-between;gap:14px;align-items:center;font-size:14px;margin:0 0 12px}
+dialog .large-art{display:block;width:auto;max-width:calc(100vw - 60px);max-height:calc(100vh - 115px)}
+dialog p{max-width:390px}dialog code{display:block;padding:12px 15px;background:var(--control);border-radius:7px}
+dialog .sheet{overflow:auto}
+dialog.zoomed .large-art{width:1120px;max-width:none;max-height:none}
+dialog:not(.artmode) #zoom{display:none}
+footer{max-width:930px;margin:0 auto 36px;text-align:center;font-size:13px;line-height:1.9;color:var(--muted);padding:0 16px}
+.phone table,.phone tbody,.phone tr,.phone td{display:block;width:100%}.phone td+td{margin-top:14px}.phone td{padding:12px}
+.phone h2{font-size:1.38em}.phone p:has(.grade){gap:5px}.phone .grade{padding-inline:6px;font-size:12px}
+@media(max-width:700px){nav{gap:6px;padding:10px}.brand{font-size:13px;gap:6px}.brand small{display:none}
+header button{font-size:12px;padding:4px 9px}.controls{gap:5px}article{margin:0 auto 20px;padding:15px;font-size:14px;border:0;border-radius:0}
+table,tbody,tr,td{display:block;width:100%}td+td{margin-top:14px}td{padding:12px}h2{font-size:1.38em}
+p:has(.grade){gap:6px}.tag.grade{padding-inline:6px;font-size:12px}#width{display:none}}
+@media print{header,footer{display:none}article{margin:0;border:none;padding:4px}article>p,td{break-inside:avoid}}
+</style>
+</head>
+<body>
+<header>
+<nav aria-label="预览设置">
+<div class="brand"><i></i>本地预览<small>@@USER@@ / README.md</small></div>
+<div class="controls">
+<button id="width" aria-pressed="false">手机宽度</button>
+<button id="theme" aria-pressed="false">浅色背景</button>
+<button id="motion" aria-pressed="false">静态模式</button>
+</div>
+</nav>
+</header>
+<article lang="en">
+@@PAGE@@
+</article>
+<footer>点击卡片可放大查看，按 Esc 退出。外部徽章在这里用文字代替，访问量和关注数不联网加载。<br/>此页仅供审阅，发布内容以仓库内的 README.md 和资源为准。</footer>
+<dialog id="detail" aria-labelledby="title">
+<div class="top"><strong id="title"></strong><span><button id="zoom" aria-pressed="false">放大</button> <button id="close">关闭</button></span></div>
+<div class="sheet"></div>
+</dialog>
+<script>
+const get=id=>document.getElementById(id);
+const pane=document.querySelector('article');
+const dialog=get('detail'), sheet=dialog.querySelector('.sheet');
+const toggle=(id,target,cls)=>get(id).onclick=()=>get(id).setAttribute('aria-pressed',target.classList.toggle(cls));
+toggle('theme',document.documentElement,'light');
+toggle('width',pane,'phone');
+toggle('zoom',dialog,'zoomed');
+get('close').onclick=()=>dialog.close();
+dialog.onclose=()=>{sheet.replaceChildren();dialog.className='';get('zoom').setAttribute('aria-pressed','false')};
+dialog.onclick=e=>{if(e.target===dialog)dialog.close()};
+const cards=Array.from(pane.querySelectorAll('img.art,img.calendar,img.cover[src^="data:image/svg+xml"]'));
+function setStill(enabled){
+  get('motion').setAttribute('aria-pressed',String(enabled));
+  for(const element of cards){
+    if(!element.animated)element.animated=element.getAttribute('src');
+    if(enabled&&!element.still){
+      let source=atob(element.animated.split(',')[1]);
+      source=source.replace('@media (prefers-reduced-motion: reduce)','@media all')
+        .replace(/<animate(?:Transform|Motion)?\b[^>]*\/>/g,'');
+      element.still='data:image/svg+xml;base64,'+btoa(source);
+    }
+    element.src=enabled?element.still:element.animated;
+  }
+}
+get('motion').onclick=()=>setStill(get('motion').getAttribute('aria-pressed')==='false');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)setStill(true);
+for(const img of pane.querySelectorAll('img.art')){
+  img.tabIndex=0; img.setAttribute('role','button');img.title='放大查看';
+  img.onclick=()=>{
+    const view=new Image();view.src=img.src;view.alt=img.alt;view.className='large-art';
+    get('title').textContent=img.dataset.asset+'.svg';dialog.classList.add('artmode');
+    sheet.replaceChildren(view);dialog.showModal();
+  };
+  img.onkeydown=e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();img.click()}};
+}
+for(const a of pane.querySelectorAll('a[href^="https"]')){
+  a.target='_blank';a.rel='noopener noreferrer';
+  if(!a.href.includes('/issues/new?'))continue;
+  a.onclick=e=>{
+    e.preventDefault();
+    get('title').textContent='预览 GitHub 反馈';
+    const text=document.createElement('p'), title=document.createElement('code');
+    title.textContent=new URL(a.href).searchParams.get('title');
+    text.textContent='上线后，选中星级将在 GitHub 打开带上述标题的 Issue 表单。此处仅预览，不会发送。';
+    sheet.replaceChildren(title,text);dialog.showModal();
+  };
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,223 @@
+"""Regenerate the profile with Python 3.8+ and no third-party packages."""
+import sys
+from urllib.parse import quote, urlencode
+from xml.etree import ElementTree
+
+sys.dont_write_bytecode = True
+
+from drawing import PROFILE, ROOT, GITHUB, REPOSITORY, xml
+from identity import header, profile_card, specialization, robolab
+from activity import github_stats, spent_my_time, derive_stats
+from closing import achievements, feedback, footer
+
+
+def badge(name, color, style="for-the-badge", logo=None):
+    name = quote(name.replace("-", "--"), safe="")
+    params = {"style": style}
+    if logo:
+        params.update(logo=logo, logoColor="white")
+    return f'https://img.shields.io/badge/{name}-{color}?{urlencode(params)}'
+
+
+def image(url, alt, width=None):
+    size = f' width="{width}"' if width else ""
+    return f'<img src="{xml(url)}" alt="{xml(alt)}"{size} />'
+
+
+def link(url, content):
+    return f'<a href="{xml(url)}">{content}</a>'
+
+
+def image_card(file, alt):
+    return f'<p align="center">{image(f"./assets/{file}.svg", alt, "100%")}</p>'
+
+
+def projects():
+    rows = []
+    for start in range(0, len(PROFILE["projects"]), 2):
+        cells = []
+        for item in PROFILE["projects"][start:start+2]:
+            art = ""
+            if item.get("cover"):
+                art = image("./assets/"+item["cover"], item["cover_alt"], "100%")
+                if item.get("url"):
+                    art = link(item["url"], art)
+                art += f'<br/><sub>{xml(item["caption"])}</sub>'
+            tags = " ".join(image(badge(tag, "213c58", "flat-square"), tag) for tag in item["tags"])
+            action = (link(item["url"], xml(item.get("link_label", "View repository ↗"))) if item.get("url")
+                      else f'<em>{xml(item["status"])}</em>')
+            if item.get("demo_url"):
+                action = link(item["demo_url"], "Try the demos ↗")+" &nbsp; · &nbsp; "+action
+            cells.append(f'    <td width="50%" valign="top">{art}'
+                         f'<h3>{xml(item["title"])}</h3><p>{xml(item["summary"])}</p>'
+                         f'<p>{tags}</p><p>{action}</p></td>')
+        rows.append("  <tr>\n" + "\n".join(cells) + "\n  </tr>")
+    return '<table width="100%">\n' + "\n".join(rows) + '\n</table>'
+
+
+def heading(anchor, title):
+    return f'<a id="{anchor}"></a>\n\n<h2>{xml(title)}</h2>'
+
+
+def readme():
+    account = PROFILE["username"]
+    nav = " &nbsp; · &nbsp; ".join(link("#"+anchor, title) for anchor, title in (
+        ("work", "Projects"), ("intro", "About"), ("lab", "Robotics"), ("activity", "Activity"), ("feedback", "Feedback")))
+    counters = " ".join((
+        link(GITHUB, image(f"https://komarev.com/ghpvc/?username={account}&color=236796&style=flat", "Profile views")),
+        link(f"{GITHUB}?tab=followers", image(f"https://img.shields.io/github/followers/{account}?style=flat&logo=github&color=185f75", "GitHub followers")),
+        image(badge("Status: Online", "13766d", "flat"), "Status: Online"),
+        image(badge("Mindset: Always Learning", "544782", "flat"), "Mindset: Always Learning")))
+    sections = "\n\n".join(f'<p><strong>{xml(heading_text)}</strong></p>\n\n<p>' +
+        " ".join(image(badge(name, color, logo=logo), name) for name, color, logo in items) +
+        "</p>" for heading_text, items in PROFILE["stack"].items())
+    raw = f"https://raw.githubusercontent.com/{account}/{account}/output"
+    stats = PROFILE["stats"]
+    projects_label = "project" if stats["repo_sample_size"] == 1 else "projects"
+    commits_label = "commit" if stats["commit_sample_size"] == 1 else "commits"
+    count = stats["public_project_count"]
+    report = f'{count} public {"project" if count == 1 else "projects"}'
+    milestones = PROFILE["milestones"]
+    journal = " ".join(image(badge(name, col, "flat-square"), name)
+                       for name, col in [(report,"22476d"), *milestones["badges"]])
+    typing = "https://readme-typing-svg.demolab.com/?" + urlencode(dict(
+        font="JetBrains Mono", size=19, pause=1900, color="468FD5", center="true", vCenter="true",
+        width=625, lines=";".join(milestones["typing"])))
+    explore = " &nbsp; · &nbsp; ".join(map(xml, PROFILE["exploring"]))
+    ratings = []
+    for rating in range(1,6):
+        q = urlencode({"template":"profile-feedback.md","title":f"Profile feedback — {rating}/5"})
+        target = f"{REPOSITORY}/issues/new?{q}"
+        ratings.append(link(target, image(badge(f"★ {rating} / 5", "935417", "flat-square"),
+                                          f"Give {rating} out of 5 stars on GitHub")))
+    rating_links = "  ".join(ratings)
+    first_part = f'{xml(PROFILE["role"].lower())}'
+    if PROFILE.get("affiliation"):
+        first_part += " at "+xml(PROFILE["affiliation"])
+    phases = "\n".join(f'<p><strong>{xml(p["filename"])}</strong></p>\n<pre><code>' +
+                       xml("\n".join(p["code"])) + "</code></pre>" for p in PROFILE["phases"])
+    return f'''<!-- Generated by tools/build_profile.py from profile.json. -->
+<a id="top"></a>
+
+{image_card("header", PROFILE["display_name"] + " · " + PROFILE["headline"] + " · @" + account)}
+
+<p align="center">{nav}</p>
+
+<p>I’m <strong>{xml(PROFILE["display_name"])}</strong>, a {first_part}. {xml(PROFILE["introduction"])}</p>
+
+{heading("work", "Featured Projects")}
+
+{projects()}
+
+{heading("intro", "About Me")}
+
+{image_card("profile-card", PROFILE["role"] + ". " + PROFILE["engineering"])}
+
+<p align="center">{counters}</p>
+
+<h3>Currently Exploring</h3>
+
+<p>{explore}</p>
+
+{heading("lab", "Robotics & Autonomy")}
+
+{image_card("specialization", "A conceptual pipeline for perception, sensor fusion, state estimation, planning and robot control.")}
+
+<h3>Inside a navigation experiment</h3>
+
+<p>Can a robot reach the opposite corner without crossing a blocked cell? This small Python example tries moving right first, then down. The three tabs each play for four seconds.</p>
+
+{image_card("spent-my-time", "Sense, plan and verify a 14-step route. Playback time is illustrative. The contribution grid uses the public calendar.")}
+
+<details>
+<summary>Run the 14-step example</summary>
+
+<p>Save these three files together. Install NumPy and run <code>python verify.py</code>. The result is <code>Verified 14 steps</code>. This rule works for this particular grid.</p>
+
+{phases}
+
+</details>
+
+<h3>Tech Stack</h3>
+
+{sections}
+
+{heading("activity", "GitHub Activity")}
+
+{image_card("github-stats", f'{stats["total"]} calendar contributions, {stats["current_streak"]} days in the current streak and {stats["longest_streak"]} in the longest.')}
+
+<details>
+<summary>Data sources and sample sizes</summary>
+
+<ul>
+  <li>The <a href="{stats["calendar_url"]}">public calendar</a> covers {stats["calendar_start"]} through {stats["calendar_end"]}. The streak ends on the last day shown. The small grid shows 25 calendar weeks.</li>
+  <li>The UTC clock groups {stats["commit_sample_size"]} sampled public {commits_label} attributed to {account} in the <a href="{stats["commit_feed"]}">RoboLab project history</a>. The weekly refresh looks at up to 30 commits from the default branch.</li>
+  <li>Repository languages use the primary language of {stats["repo_sample_size"]} classified <a href="{GITHUB}?tab=repositories">public {projects_label}</a>, excluding forks and this profile. Commit languages count each language once per <a href="{stats["commit_url"]}">commit</a> with classified changes (n = {stats["commit_language_sample_size"]}).</li>
+</ul>
+
+</details>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="{raw}/github-contribution-grid-snake-dark.svg" />
+    <source media="(prefers-color-scheme: light)" srcset="{raw}/github-contribution-grid-snake.svg" />
+    <img src="{raw}/github-contribution-grid-snake.svg" alt="Animated GitHub contribution snake" width="100%" />
+  </picture>
+</p>
+
+{heading("release", "Open Source Milestones")}
+
+<p align="center">{image(typing, "RoboLab 2.0 · From joint angles to end-effector paths")}</p>
+
+{image_card("achievements-banner", milestones["headline"] + ". " + milestones["subtitle"])}
+
+<p align="center">{journal}</p>
+
+{heading("feedback", "Feedback & Support")}
+
+<p>Pick a rating to open a GitHub issue with a prefilled title. A sentence about what you tried or what you’d like to see next is especially useful.</p>
+
+<p align="center">{rating_links}</p>
+
+{image_card("session-feedback", "An example review. Use one of the five links above to leave feedback.")}
+
+{heading("collaborate", "What I’m Looking For")}
+
+<p>{xml(PROFILE["collaboration"])}</p>
+
+{image_card("footer-expertise", "Open to robotics collaborations in perception, localization, planning, ROS 2, kinematics and embedded AI.")}
+
+<p align="right"><a href="#top">↑ Back to top</a></p>
+'''
+
+
+CARDS = {
+    "header": header,
+    "robolab": robolab,
+    "specialization": specialization,
+    "profile-card": profile_card,
+    "github-stats": github_stats,
+    "spent-my-time": spent_my_time,
+    "achievements-banner": achievements,
+    "session-feedback": feedback,
+    "footer-expertise": footer,
+}
+
+
+def main():
+    if len(sys.argv) > 1 and sys.argv[1:] != ["--preview"]:
+        raise SystemExit("Run python tools/build_profile.py [--preview]")
+    PROFILE["stats"] = derive_stats(PROFILE["stats"])
+    for name, make in CARDS.items():
+        output = make().encode("utf-8")
+        ElementTree.fromstring(output)
+        (ROOT / "assets" / f"{name}.svg").write_bytes(output)
+    document = readme()
+    (ROOT / "README.md").write_bytes(document.encode("utf-8"))
+    if "--preview" in sys.argv:
+        from preview import save_preview
+        save_preview(document)
+
+
+if __name__ == "__main__":
+    main()
