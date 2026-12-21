@@ -86,15 +86,15 @@ print(f&quot;Verified {len(path) - 1} steps&quot;)</code></pre>
 
 <h2>GitHub Activity</h2>
 
-<p align="center"><img src="./assets/github-stats.svg" alt="32 calendar contributions, 4 days in the current streak and 7 in the longest." width="100%" /></p>
+<p align="center"><img src="./assets/github-stats.svg" alt="71 calendar contributions, 6 days in the current streak and 7 in the longest." width="100%" /></p>
 
 <details>
 <summary>Data sources and sample sizes</summary>
 
 <ul>
-  <li>The <a href="https://github.com/users/JoY-423/contributions">public calendar</a> covers 2025-12-19 through 2026-12-18. The streak ends on the last day shown. The small grid shows 25 calendar weeks.</li>
+  <li>The <a href="https://github.com/users/JoY-423/contributions">public calendar</a> covers 2025-12-21 through 2026-12-20. The streak ends on the last day shown. The small grid shows 25 calendar weeks.</li>
   <li>The UTC clock groups 18 sampled public commits attributed to JoY-423 in the <a href="https://github.com/JoY-423/robot-ik-lab/commits/main">RoboLab project history</a>. The weekly refresh looks at up to 30 commits from the default branch.</li>
-  <li>Repository languages use the primary language of 5 classified <a href="https://github.com/JoY-423?tab=repositories">public projects</a>, excluding forks and this profile. Commit languages count each language once per <a href="https://github.com/JoY-423/robot-ik-lab/commit/79c8eea9318b360891bfc1a5febeba6abe073f07">commit</a> with classified changes (n = 16).</li>
+  <li>Repository languages use the primary language of 6 classified <a href="https://github.com/JoY-423?tab=repositories">public projects</a>, excluding forks and this profile. Commit languages count each language once per <a href="https://github.com/JoY-423/robot-ik-lab/commit/79c8eea9318b360891bfc1a5febeba6abe073f07">commit</a> with classified changes (n = 16).</li>
 </ul>
 
 </details>
@@ -115,7 +115,7 @@ print(f&quot;Verified {len(path) - 1} steps&quot;)</code></pre>
 
 <p align="center"><img src="./assets/achievements-banner.svg" alt="RoboLab 2.0. Ten interactive demos for serial and parallel robots." width="100%" /></p>
 
-<p align="center"><img src="https://img.shields.io/badge/6%20public%20projects-22476d?style=flat-square" alt="6 public projects" /> <img src="https://img.shields.io/badge/10%20interactive%20demos-225774?style=flat-square" alt="10 interactive demos" /></p>
+<p align="center"><img src="https://img.shields.io/badge/8%20public%20projects-22476d?style=flat-square" alt="8 public projects" /> <img src="https://img.shields.io/badge/10%20interactive%20demos-225774?style=flat-square" alt="10 interactive demos" /></p>
 
 <a id="feedback"></a>
 
